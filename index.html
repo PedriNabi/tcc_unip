@@ -314,6 +314,23 @@
           }
       }
 
+      /* Ajuste só para celular: remove as margens fixas de computador */
+      @media (max-width: 820px) {
+          body {
+              overflow-x: hidden;
+          }
+
+          #formulario {
+              margin-left: 0 !important;
+          }
+
+          .lucas-chat {
+              margin-top: 24px;
+              margin-left: 0;
+              align-self: center;
+          }
+      }
+
       .lucas-chat {
             display: flex;
             flex-direction: column;
