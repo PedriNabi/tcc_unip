@@ -316,18 +316,32 @@
 
       /* Ajuste só para celular: remove as margens fixas de computador */
       @media (max-width: 820px) {
-          body {
+          html, body {
               overflow-x: hidden;
+              max-width: 100%;
           }
 
           #formulario {
               margin-left: 0 !important;
+              max-width: 100%;
+          }
+
+          .card {
+              max-width: 100%;
+          }
+
+          .aviso-texto p,
+          .aviso-titulo,
+          .titulo-principal {
+              overflow-wrap: break-word;
+              word-break: break-word;
           }
 
           .lucas-chat {
               margin-top: 24px;
               margin-left: 0;
               align-self: center;
+              max-width: 100%;
           }
       }
 
