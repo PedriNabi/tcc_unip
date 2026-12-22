@@ -402,8 +402,15 @@
 /* Oculta o badge "Powered by Netlify" injetado automaticamente */
 #nl-card,
 #nl-badge,
-.nl-badge {
+.nl-badge,
+section[aria-label*="Netlify"],
+button[aria-label*="Netlify"] {
     display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
 }
   </style>
 </head>
@@ -558,6 +565,31 @@
         botao.textContent = "Enviar mensagem";
       }
     });
+  </script>
+
+  <script>
+    // Reforço: remove/oculta o badge "Powered by Netlify" caso ele seja
+    // reinjetado dinamicamente no DOM após o carregamento da página.
+    (function () {
+      function removerBadgeNetlify() {
+        document
+          .querySelectorAll(
+            '#nl-card, #nl-badge, .nl-badge, section[aria-label*="Netlify"], button[aria-label*="Netlify"]'
+          )
+          .forEach(function (el) {
+            el.style.setProperty('display', 'none', 'important');
+            el.remove();
+          });
+      }
+
+      removerBadgeNetlify();
+
+      var observer = new MutationObserver(removerBadgeNetlify);
+      observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+      });
+    })();
   </script>
 </body>
 </html>
