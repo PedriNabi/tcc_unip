@@ -399,7 +399,10 @@
     right: 15px !important;
 }
 
-/* Oculta o badge "Powered by Netlify" injetado automaticamente */
+/* Oculta o badge "Powered by Netlify" injetado automaticamente
+   (o próprio Netlify injeta um <iframe id="nl-badge-frame"> no fim do body
+   através do script /.netlify/scripts/hud, por isso o alvo é o iframe) */
+#nl-badge-frame,
 #nl-card,
 #nl-badge,
 .nl-badge,
@@ -574,7 +577,7 @@ button[aria-label*="Netlify"] {
       function removerBadgeNetlify() {
         document
           .querySelectorAll(
-            '#nl-card, #nl-badge, .nl-badge, section[aria-label*="Netlify"], button[aria-label*="Netlify"]'
+            '#nl-badge-frame, #nl-card, #nl-badge, .nl-badge, section[aria-label*="Netlify"], button[aria-label*="Netlify"]'
           )
           .forEach(function (el) {
             el.style.setProperty('display', 'none', 'important');
